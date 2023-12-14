@@ -1,0 +1,78 @@
+#include "Treap.h"
+
+template <typename T> void Treap<T>::remove(const T& data) {
+	node* remove = get_node(data);
+	if (!remove) throw exception("Елемент не знайдено!");
+
+	node* parent = remove->parent;
+	node*& prnt_link = (remove == this->root) ? this->root :
+		(parent->lchild == remove) ? parent->lchild : parent->rchild;
+
+	if (!remove->lchild && !remove->rchild) prnt_link = NULL;
+	else if (!remove->lchild) prnt_link = remove->rchild;
+	else if (!remove->rchild) prnt_link = remove->lchild;
+	else {
+		node* min_right = _min(remove->rchild);
+
+		min_right->set_lchild(remove->lchild);
+		prnt_link = min_right;
+
+		if (min_right != remove->rchild) {
+			min_right->parent->set_lchild(min_right->rchild);
+			min_right->set_rchild(remove->rchild);
+		}
+	}
+	if (prnt_link) prnt_link->parent = parent;
+	delete remove;
+}
+
+
+template <typename T> void Treap<T>::_add__binary_tree(const KeyWeight<T, int>& data, node*& root, node* parent) {
+	if (!root) { root = new node(data, parent); return; }
+	if (data.key < root->data.key) _add__binary_tree(data, root->lchild, root);
+	else if (data.key > root->data.key) _add__binary_tree(data, root->rchild, root);
+	else throw exception("Елемент вже існує!");
+}
+
+template <typename T> typename
+Treap<T>::node* Treap<T>::_search(node* const root, const T& data) const {
+	if (!root) return NULL;
+	if (data < root->data.key) return _search(root->lchild, data);
+	if (data > root->data.key) return _search(root->rchild, data);
+	return root;
+}
+
+
+
+template <typename T> void Treap<T>::_clear(node* root) {
+	if (!root) return;
+	_clear(root->lchild);
+	_clear(root->rchild);
+	delete root;
+}
+
+
+template <typename T> typename
+Treap<T>::node* Treap<T>::_min(node* root) const {
+	if (!root) return NULL;
+	node* min = _min(root->lchild);
+	if (!min) return root;
+	return min;
+}
+template <typename T> typename
+Treap<T>::node* Treap<T>::_max(node* root) const {
+	if (!root) return NULL;
+	node* max = _max(root->rchild);
+	if (!max) return root;
+	return max;
+}
+
+
+template <typename T> void Treap<T>::_print(const node* const root, const size_t level) const {
+	if (!root) { cout << "null\n"; return; }
+	cout << "node " << root->data << "\n\n";
+	for (size_t i = 0; i <= level; i++) cout << "      ";
+	cout << "(L) -> "; _print(root->lchild, level + 1);
+	for (size_t i = 0; i <= level; i++) cout << "      ";
+	cout << "(R) -> "; _print(root->rchild, level + 1); cout << "\n";
+}
