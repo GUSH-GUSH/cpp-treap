@@ -33,7 +33,7 @@ int main()
     Treap<int>* left;
     Treap<int>* right;
 
-    auto result = treap.split(25);
+    auto result = treap.split(10);
 
     result.L->print();
     
