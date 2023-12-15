@@ -33,12 +33,20 @@ int main()
     Treap<int>* left;
     Treap<int>* right;
 
-    auto result = treap.split(10);
+    auto result = treap.split(25);
 
+    cout << "LEFT\n";
     result.L->print();
     
     cout << "\n\n\n";
 
+    cout << "RIGHT\n";
     result.R->print();
 
+    cout << "\n\n\n\n\n";
+    
+    cout << "MERGED\n";
+    Treap<int> merged = Treap<int>::merge(*result.L, *result.R);
+    
+    merged.print();
 }

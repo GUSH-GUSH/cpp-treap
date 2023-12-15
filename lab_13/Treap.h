@@ -48,6 +48,12 @@ public:
 	void print() const { _print(this->root); }
 
 
+	static Treap<T> merge(const Treap<T>& left, const Treap<T>& right) {
+		node* left_copy = _copy(left.root);
+		node* right_copy = _copy(right.root);
+		return Treap<T>(_merge(left_copy, right_copy));
+	}
+
 
 	struct { Treap<T>* L; Treap<T>* R; } split(const T key) {
 		node* copy = Treap<T>::_copy(root);
@@ -86,6 +92,21 @@ private:
 		}
 	}
 
+
+	static node* _merge(node* left, node* right) {
+		if (!right) return left;
+		if (!left) return right;
+		if (left->data.weight > right->data.weight) {
+			left->set_rchild(_merge(left->rchild, right));
+			return left;
+		}
+		else {
+			right->set_lchild(_merge(left, right->lchild));
+			return right;
+		}
+	}
+
+	
 	static node* _copy(const node* other) {
 		if (!other) return NULL;
 		node* new_node = new node(other->data, NULL);
@@ -93,7 +114,6 @@ private:
 		new_node->set_rchild(_copy(other->rchild));
 		return new_node;
 	}
-
 
 	node* get_node(const T& data) const { return _search(this->root, data); }
 
