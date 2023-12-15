@@ -5,23 +5,23 @@
 using namespace std;
 
 template <typename TKey, typename TWeight>
-struct KeyWeight{
+struct KeyWeight {
 	TKey key;
 	TWeight weight;
 };
 
 template <typename TKey, typename TWeight>
 ostream& operator<<(ostream& out, const KeyWeight<TKey, TWeight>& data)
-{ return out << "(" << data.key << "|" << data.weight << ")"; }
+{
+	return out << "(" << data.key << "|" << data.weight << ")";
+}
 
 template <typename T>
 class Treap {
 private:
 	struct node {
 		KeyWeight <T, int> data;
-		node* parent;
-		node* rchild;
-		node* lchild;
+		node* parent, * rchild, * lchild;
 
 		node(const KeyWeight<T, int> data, node* parent, node* rchild = NULL, node* lchild = NULL);
 
@@ -32,17 +32,69 @@ private:
 	node* root = NULL;
 public:
 
+	Treap() {}
+	Treap(const Treap<T>& other) { this->root = Treap<T>::_copy(other.root); }
+
 	~Treap() { clear(); }
+
 
 	void add__binary_tree(const KeyWeight<T, int> data) { _add__binary_tree(data, this->root); }
 	void remove(const T& data);
 	bool search(const T& data) const { return _search(this->root, data); }
 
+
 	void clear() { _clear(this->root); root = NULL; }
 
 	void print() const { _print(this->root); }
 
+
+
+	struct { Treap<T>* L; Treap<T>* R; } split(const T key) {
+		node* copy = Treap<T>::_copy(root);
+		auto result = _split(copy, key);
+		return { new Treap<T>(result.L), new Treap<T>(result.R) };
+	}
+
+	static Treap<T>* copy(const Treap<T>& other) { return new Treap<T>(other); }
+
+	Treap<T>& operator=(const Treap<T>& other) {
+		if (this == &other) return *this;
+		clear();
+		this->root = Treap<T>::_copy(other.root);
+		return *this;
+	}
+
 private:
+
+	Treap(node* root) { this->root = root; }
+
+	static struct { node* L; node* R; } _split(node* treap, const T key) {
+		if (!treap) return { NULL, NULL };
+		else if (treap->data.key < key) {
+			auto result = _split(treap->rchild, key);
+			treap->set_rchild(result.L);
+			treap->parent = NULL;
+			if(result.R) result.R->parent = NULL;
+			return { treap, result.R };
+		}
+		else {
+			auto result = _split(treap->lchild, key);
+			treap->set_lchild(result.R);
+			treap->parent = NULL;
+			if(result.L) result.L->parent = NULL;
+			return { result.L, treap };
+		}
+	}
+
+	static node* _copy(const node* other) {
+		if (!other) return NULL;
+		node* new_node = new node(other->data, NULL);
+		new_node->set_lchild(_copy(other->lchild));
+		new_node->set_rchild(_copy(other->rchild));
+		return new_node;
+	}
+
+
 	node* get_node(const T& data) const { return _search(this->root, data); }
 
 	void _add__binary_tree(const KeyWeight<T, int>& data, node*& root, node* parent = NULL);

@@ -1,5 +1,7 @@
 #include "Treap.h"
 
+template Treap<int>;
+
 template <typename T> void Treap<T>::remove(const T& data) {
 	node* remove = get_node(data);
 	if (!remove) throw exception("Елемент не знайдено!");
@@ -70,9 +72,17 @@ Treap<T>::node* Treap<T>::_max(node* root) const {
 
 template <typename T> void Treap<T>::_print(const node* const root, const size_t level) const {
 	if (!root) { cout << "null\n"; return; }
-	cout << "node " << root->data << "\n\n";
-	for (size_t i = 0; i <= level; i++) cout << "      ";
-	cout << "(L) -> "; _print(root->lchild, level + 1);
-	for (size_t i = 0; i <= level; i++) cout << "      ";
-	cout << "(R) -> "; _print(root->rchild, level + 1); cout << "\n";
+	
+	cout << root->data << "\n";
+	if (root->lchild || root->rchild){
+		for (size_t i = 0; i <= level; i++) cout << " |    ";
+		cout << "(L) -> "; _print(root->lchild, level + 1);
+	}
+	if (root->rchild) {
+		/*for (size_t i = 0; i < level - 1; i++) cout << " |    ";
+		if(!root->rchild->rchild && !root->rchild->lchild) cout << " |____";
+		else cout << " |    ";*/
+		for (size_t i = 0; i <= level; i++) cout << " |    ";
+		cout << "(R) -> "; _print(root->rchild, level + 1);
+	}
 }
