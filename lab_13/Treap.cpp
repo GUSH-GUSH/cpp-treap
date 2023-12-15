@@ -2,7 +2,7 @@
 
 template Treap<int>;
 
-template <typename T> void Treap<T>::remove(const T& data) {
+template <typename T> void Treap<T>::remove__binary_tree(const T& data) {
 	node* remove = get_node(data);
 	if (!remove) throw exception("Елемент не знайдено!");
 

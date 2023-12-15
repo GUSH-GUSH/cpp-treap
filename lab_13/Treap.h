@@ -39,7 +39,7 @@ public:
 
 	/* === From lab_9(binary_tree) === */
 	void add__binary_tree(const KeyWeight<T, int> data) { _add__binary_tree(data, this->root); }
-	void remove(const T& data);
+	void remove__binary_tree(const T& data);
 	bool search(const T& data) const { return _search(this->root, data); }
 
 	void clear() { _clear(this->root); root = NULL; }
@@ -72,7 +72,18 @@ public:
 		root = _merge(left, right);
 	}
 
-
+	bool remove(const T& key) {
+		node* removed = get_node(key);
+		if (!removed) return false;
+		node* parent = removed->parent;
+		node* replacement = _merge(removed->lchild, removed->rchild);
+		if (replacement) replacement->parent = NULL;
+		if (!parent) root = replacement;
+		else if (parent->lchild == removed) parent->set_lchild(replacement);
+		else parent->set_rchild(replacement);
+		delete removed;
+		return true;
+	}
 
 
 

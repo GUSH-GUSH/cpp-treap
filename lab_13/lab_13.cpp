@@ -69,11 +69,18 @@ int main()
 
     treap.print();
 
-    //treap.add({22, 4});
+    treap.add({22, 4});
     //treap.add({22, 11});
-    treap.add({22, 16});
-
+    //treap.add({22, 16});
     cout << "\n\n\n";
 
     treap.print();
+
+    treap.remove(22);
+    
+    cout << "\n\n\n";
+
+    treap.print();
+
+
 }
