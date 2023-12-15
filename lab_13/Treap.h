@@ -37,23 +37,25 @@ public:
 
 	~Treap() { clear(); }
 
-
+	/* === From lab_9(binary_tree) === */
 	void add__binary_tree(const KeyWeight<T, int> data) { _add__binary_tree(data, this->root); }
 	void remove(const T& data);
 	bool search(const T& data) const { return _search(this->root, data); }
 
-
 	void clear() { _clear(this->root); root = NULL; }
 
-	void print() const { _print(this->root); }
+	void print(const bool with_parent_link = false) const { _print(this->root, 0, with_parent_link); }
+	/* =============================== */
+
+	static Treap<T>* copy(const Treap<T>& other) { return new Treap<T>(other); }
 
 
+	//ƒобавить проверку на макс/мин елементы деревьев
 	static Treap<T> merge(const Treap<T>& left, const Treap<T>& right) {
 		node* left_copy = _copy(left.root);
 		node* right_copy = _copy(right.root);
 		return Treap<T>(_merge(left_copy, right_copy));
 	}
-
 
 	struct { Treap<T>* L; Treap<T>* R; } split(const T key) {
 		node* copy = Treap<T>::_copy(root);
@@ -61,7 +63,20 @@ public:
 		return { new Treap<T>(result.L), new Treap<T>(result.R) };
 	}
 
-	static Treap<T>* copy(const Treap<T>& other) { return new Treap<T>(other); }
+
+	void add(const KeyWeight<T, int>& data) {
+		auto result = _split(root, data.key);
+		node* new_node = new node(data, NULL);
+		node* right = result.R;
+		node* left = _merge(result.L, new_node);
+		root = _merge(left, right);
+	}
+
+
+
+
+
+
 
 	Treap<T>& operator=(const Treap<T>& other) {
 		if (this == &other) return *this;
@@ -92,7 +107,6 @@ private:
 		}
 	}
 
-
 	static node* _merge(node* left, node* right) {
 		if (!right) return left;
 		if (!left) return right;
@@ -105,7 +119,6 @@ private:
 			return right;
 		}
 	}
-
 	
 	static node* _copy(const node* other) {
 		if (!other) return NULL;
@@ -115,6 +128,9 @@ private:
 		return new_node;
 	}
 
+
+
+	/* === From lab_9(binary_tree) === */
 	node* get_node(const T& data) const { return _search(this->root, data); }
 
 	void _add__binary_tree(const KeyWeight<T, int>& data, node*& root, node* parent = NULL);
@@ -122,10 +138,12 @@ private:
 
 	void _clear(node* root);
 
-	void _print(const node* const root, const size_t level = 0) const;
+	void _print(const node* const root, const size_t level = 0, const bool with_parent_link = false) const;
 
 	node* _min(node* root) const;
 	node* _max(node* root) const;
+	/* =============================== */
+
 };
 
 template <typename T>

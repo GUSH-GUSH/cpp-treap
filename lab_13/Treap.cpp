@@ -70,11 +70,11 @@ Treap<T>::node* Treap<T>::_max(node* root) const {
 }
 
 
-template <typename T> void Treap<T>::_print(const node* const root, const size_t level) const {
+template <typename T> void Treap<T>::_print(const node* const root, const size_t level, const bool with_parent_link) const {
 	if (!root) { cout << "null\n"; return; }
 	
-	cout << root->data << "  -->  parent " << (root->parent ? root->parent->data : KeyWeight<T, int>{0,0}) << "\n";
-	//cout << root->data << "\n";
+	if(with_parent_link) cout << root->data << "  -->  parent " << (root->parent ? root->parent->data : KeyWeight<T, int>{0,0}) << "\n";
+	else cout << root->data << "\n";
 	if (root->lchild || root->rchild){
 		for (size_t i = 0; i <= level; i++) cout << " |    ";
 		cout << "(L) -> "; _print(root->lchild, level + 1);

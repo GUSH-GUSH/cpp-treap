@@ -5,8 +5,9 @@ using namespace std;
 
 int main()
 {
-    Treap<int> treap;
-
+    
+    /*Treap<int> treap;
+    
     treap.add__binary_tree({20, 100});
     treap.add__binary_tree({10, 84});
     treap.add__binary_tree({95, 90});
@@ -21,14 +22,14 @@ int main()
     treap.add__binary_tree({65, 25});
     treap.add__binary_tree({80, 30});
 
-  /*  Treap<int> treap2 = treap;
+    //Treap<int> treap2 = treap;
 
-    treap.clear();
+    //treap.clear();
 
-    treap2.print();
+    //treap2.print();
 
-    cout << "\n\n";
-    treap.print();*/
+    //cout << "\n\n";
+    //treap.print();
 
     Treap<int>* left;
     Treap<int>* right;
@@ -48,5 +49,31 @@ int main()
     cout << "MERGED\n";
     Treap<int> merged = Treap<int>::merge(*result.L, *result.R);
     
-    merged.print();
+    merged.print();*/
+
+    Treap<int> treap;
+
+    treap.add__binary_tree({ 5, 14 });
+    treap.add__binary_tree({ 2, 11 });
+    treap.add__binary_tree({ 0, 6 });
+    treap.add__binary_tree({ 3, 8 });
+    treap.add__binary_tree({ 4, 1 });
+    treap.add__binary_tree({ 13, 12 });
+    treap.add__binary_tree({ 7, 9 });
+    treap.add__binary_tree({ 19, 10 });
+    treap.add__binary_tree({ 15, 7 });
+    treap.add__binary_tree({ 14, 2 });
+    treap.add__binary_tree({ 18, 3 });
+    treap.add__binary_tree({ 17, 0 });
+    treap.add__binary_tree({ 20, 5 });
+
+    treap.print();
+
+    //treap.add({22, 4});
+    //treap.add({22, 11});
+    treap.add({22, 16});
+
+    cout << "\n\n\n";
+
+    treap.print();
 }
