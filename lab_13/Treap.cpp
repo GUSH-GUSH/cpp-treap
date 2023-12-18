@@ -59,15 +59,6 @@ typename Treap<T>::node* Treap<T>::_merge(node* left, node* right) {
 }
 
 
-template <typename T>
-typename Treap<T>::node* Treap<T>::_copy(const node* other) {
-	if (!other) return NULL;
-	node* new_node = new node(other->data, NULL);
-	new_node->set_lchild(_copy(other->lchild));
-	new_node->set_rchild(_copy(other->rchild));
-	return new_node;
-}
-
 /* === From lab_9(binary_tree) === */
 template <typename T>
 typename Treap<T>::node* Treap<T>::_search(node* const root, const T& data) const {
