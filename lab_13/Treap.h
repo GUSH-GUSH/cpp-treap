@@ -12,9 +12,7 @@ struct KeyWeight {
 
 template <typename TKey, typename TWeight>
 ostream& operator<<(ostream& out, const KeyWeight<TKey, TWeight>& data)
-{
-	return out << "(" << data.key << "|" << data.weight << ")";
-}
+{ return out << "(" << data.key << "|" << data.weight << ")"; }
 
 template <typename T>
 class Treap {
@@ -45,34 +43,8 @@ public:
 	void print(const bool with_parent_link = false) const { _print(this->root, 0, with_parent_link); }
 	/* =============================== */
 
-	//static Treap<T>* copy(const Treap<T>& other) { return new Treap<T>(other); }
-
-
-
-
-	void add(const KeyWeight<T, int>& data) {
-		auto result = _split(root, data.key);
-		node* new_node = new node(data, NULL);
-		node* right = result.R;
-		node* left = _merge(result.L, new_node);
-		root = _merge(left, right);
-	}
-	bool remove(const T& key) {
-		node* removed = get_node(key);
-		if (!removed) return false;
-		node* parent = removed->parent;
-		node* replacement = _merge(removed->lchild, removed->rchild);
-		if (replacement) replacement->parent = NULL;
-		if (!parent) root = replacement;
-		else if (parent->lchild == removed) parent->set_lchild(replacement);
-		else parent->set_rchild(replacement);
-		delete removed;
-		return true;
-	}
-
-
-
-
+	void add(const KeyWeight<T, int>& data);
+	bool remove(const T& key);
 
 	Treap<T>& operator=(const Treap<T>& other) {
 		if (this == &other) return *this;
@@ -81,6 +53,7 @@ public:
 		return *this;
 	}
 
+
 	//Добавить проверку на макс/мин елементы деревьев (а может и не надо)
 	static Treap<T> merge(const Treap<T>& left, const Treap<T>& right) {
 		//if (left._max()->data.key > right._min()->data.key) throw exception("Елементи лівого дерева не мають перевищувати елементи правого!");
@@ -88,39 +61,26 @@ public:
 		node* right_copy = _copy(right.root);
 		return Treap<T>(_merge(left_copy, right_copy));
 	}
-	static struct { Treap<T>* L; Treap<T>* R; } split(const Treap<T>& treap, const T key) {
+	//pair.first = left, pair.second = right
+	static pair<Treap<T>*, Treap<T>*> split(const Treap<T>& treap, const T key) {
 		auto result = treap.split(key);
-		return { result.L, result.R };
+		return { result.first, result.second };
 	}
-	struct { Treap<T>* L; Treap<T>* R; } split(const T key) const {
+	//pair.first = left, pair.second = right
+	pair<Treap<T>*, Treap<T>*> split(const T key) const {
 		node* copy = Treap<T>::_copy(root);
 		auto result = _split(copy, key);
-		return { new Treap<T>(result.L), new Treap<T>(result.R) };
+		return { new Treap<T>(result.first), new Treap<T>(result.second) };
 	}
 private:
 
 	Treap(node* root) { this->root = root; }
 
-	static struct { node* L; node* R; } _split(node* treap, const T key) {
-		if (!treap) return { NULL, NULL };
-		else if (treap->data.key < key) {
-			auto result = _split(treap->rchild, key);
-			treap->set_rchild(result.L);
-			treap->parent = NULL;
-			if(result.R) result.R->parent = NULL;
-			return { treap, result.R };
-		}
-		else {
-			auto result = _split(treap->lchild, key);
-			treap->set_lchild(result.R);
-			treap->parent = NULL;
-			if(result.L) result.L->parent = NULL;
-			return { result.L, treap };
-		}
-	}
-	
-	
+	//pair.first = left, pair.second = right
+	static pair<node*, node*> _split(node* treap, const T key);
+
 	static node* _merge(node* left, node* right);
+
 
 	static node* _copy(const node* other);
 

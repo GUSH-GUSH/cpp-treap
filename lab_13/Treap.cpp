@@ -2,26 +2,47 @@
 
 template Treap<int>;
 
-/*
 template <typename T>
-typename Treap<T>:: Treap<T>::_split(node* treap, const T key) {
+void Treap<T>::add(const KeyWeight<T, int>& data) {
+	auto result = _split(root, data.key);
+	node* new_node = new node(data, NULL);
+	node* right = result.second;
+	node* left = _merge(result.first, new_node);
+	root = _merge(left, right);
+}
+
+template <typename T>
+bool Treap<T>::remove(const T& key) {
+	node* removed = get_node(key);
+	if (!removed) return false;
+	node* parent = removed->parent;
+	node* replacement = _merge(removed->lchild, removed->rchild);
+	if (replacement) replacement->parent = NULL;
+	if (!parent) root = replacement;
+	else if (parent->lchild == removed) parent->set_lchild(replacement);
+	else parent->set_rchild(replacement);
+	delete removed;
+	return true;
+}
+
+template <typename T>
+pair<typename Treap<T>::node*, typename Treap<T>::node*> Treap<T>::_split(node* treap, const T key) {
 	if (!treap) return { NULL, NULL };
 	else if (treap->data.key < key) {
 		auto result = _split(treap->rchild, key);
-		treap->set_rchild(result.L);
+		treap->set_rchild(result.first);
 		treap->parent = NULL;
-		if (result.R) result.R->parent = NULL;
-		return { treap, result.R };
+		if (result.second) result.second->parent = NULL;
+		return { treap, result.second };
 	}
 	else {
 		auto result = _split(treap->lchild, key);
-		treap->set_lchild(result.R);
+		treap->set_lchild(result.second);
 		treap->parent = NULL;
-		if (result.L) result.L->parent = NULL;
-		return { result.L, treap };
+		if (result.first) result.first->parent = NULL;
+		return { result.first, treap };
 	}
 }
-*/
 
 template <typename T>
 typename Treap<T>::node* Treap<T>::_merge(node* left, node* right) {
