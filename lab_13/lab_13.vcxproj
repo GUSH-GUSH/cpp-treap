@@ -143,11 +143,7 @@
     <ClCompile Include="Treap.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="BinarySearchTree.h" />
     <ClInclude Include="Treap.h" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="BinarySearchTree.inl" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
