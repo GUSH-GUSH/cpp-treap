@@ -82,5 +82,12 @@ int main()
 
     treap.print();
 
+    //system("cls");
+
+    pair<int, char> pair1 { 5, 'd' };
+
+    //pair1 = pair<int, char>(3, 'd');
+    
+    //cout << pair1.first << " | " << pair1.second << endl;
 
 }
