@@ -7,7 +7,6 @@ using namespace std;
 class Treap {
 public:
 	struct KeyWeight { int key; int weight; };
-	friend istream& operator>>(istream& in, Treap::KeyWeight& data);
 private:
 	struct node {
 		KeyWeight data;
@@ -30,18 +29,18 @@ public:
 	void add(const KeyWeight& data);
 	bool remove(const int& key);
 
-	bool search(const int& data) const { return _search(this->root, data); }
-	void clear() { _clear(this->root); root = NULL; }
-	void print(const bool with_parent_link = false) const { _print(this->root, 0, with_parent_link); }
+	bool search(const int& data) const { return search(this->root, data); }
+	void clear() { clear(this->root); root = NULL; }
+	void print(const bool with_parent_link = false) const { cout << "root\nv\n"; print(this->root, 0, with_parent_link); }
+	friend istream& operator>>(istream& in, Treap::KeyWeight& data);
 private:
 
 	//pair.first = left, pair.second = right
-	static pair<node*, node*> _split(node* treap, const int key);
-	static node* _merge(node* left, node* right);
+	static pair<node*, node*> split(node* treap, const int key);
+	static node* merge(node* left, node* right);
 
-
-	node* get_node(const int& data) const { return _search(this->root, data); }
-	node* _search(node* const root, const int& data) const;
-	void _clear(node* root);
-	void _print(const node* const root, const size_t level = 0, const bool with_parent_link = false) const;
+	node* get_node(const int& data) const { return search(this->root, data); }
+	node* search(node* const root, const int& data) const;
+	void clear(node* root);
+	void print(const node* const root, const size_t level = 0, const bool with_parent_link = false) const;
 };
